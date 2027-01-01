@@ -448,9 +448,9 @@ function notify(msg) {
 
 function applySchoolTheme() {
   const s = db.school;
-  document.documentElement.style.setProperty('--primary', s.primaryColor || '#1d4ed8');
-  document.documentElement.style.setProperty('--accent', s.accentColor || '#38bdf8');
-  document.documentElement.style.setProperty('--dark', s.darkColor || '#0f172a');
+  document.documentElement.style.setProperty('--primary', s.primaryColor || '#16a34a');
+  document.documentElement.style.setProperty('--accent', s.accentColor || '#4ade80');
+  document.documentElement.style.setProperty('--dark', s.darkColor || '#052e16');
   document.title = s.seoTitle || s.name;
   ['tb-npsn','tb-akreditasi','tb-email','tb-phone','brand-name','brand-jenjang','ft-name','ft-alamat','ft-email','ft-phone','ft-copy','drawer-school-name'].forEach(()=>{});
   document.getElementById('tb-npsn').textContent = s.npsn;
