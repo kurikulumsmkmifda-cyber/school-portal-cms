@@ -33,24 +33,24 @@
     }
     .btn-primary,
     .btn-primary-custom {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background-color: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
     }
     .btn-primary:hover,
     .btn-primary-custom:hover {
-      background-color: #15803d;
-      border-color: #15803d;
-      color: #fff;
+      background-color: #15803d !important;
+      border-color: #15803d !important;
+      color: #fff !important;
     }
     .btn-outline-primary {
-      color: var(--primary);
-      border-color: var(--primary);
+      color: var(--primary) !important;
+      border-color: var(--primary) !important;
     }
     .btn-outline-primary:hover {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background-color: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
     }
     .text-primary { color: var(--primary) !important; }
     .bg-primary { background-color: var(--primary) !important; }
@@ -126,7 +126,7 @@
   <div class="brand-header py-2">
     <div class="container d-flex align-items-center justify-content-between gap-3">
       <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-dark" onclick="navigatePublic('beranda');return false;">
-        <div id="brand-logo-box" class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold" style="width:46px;height:46px;background:var(--primary);font-size:1.25rem;">S</div>
+        <div id="brand-logo-box" class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold bg-primary" style="width:46px;height:46px;font-size:1.25rem;">S</div>
         <div>
           <div class="fw-extrabold fs-6 lh-1" id="brand-name">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</div>
           <small class="text-muted" id="brand-jenjang">SMK • Terakreditasi B</small>
@@ -196,7 +196,7 @@
         <h5 class="text-white fw-bold" id="ft-name">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</h5>
         <p class="small text-secondary" id="ft-alamat">Jalan Raya Mijen-Jleper KM.03 Desa Jleper, Kec. Mijen, Kab. Demak, Jawa Tengah</p>
         <p class="small mb-1"><i class="bi bi-envelope"></i> <span id="ft-email">info@smkmifdajleper.sch.id</span></p>
-        <p class="small mb-0"><i class="bi bi-telephone"></i> <span id="ft-phone">085290183962</span></p>
+        <p class="small mb-0"><i class="bi bi-telephone"></i> <span id="ft-phone">085290193962</span></p>
       </div>
       <div class="col-md-4">
         <h6 class="text-white fw-semibold">Tautan Cepat</h6>
@@ -266,6 +266,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const STORAGE_KEY = 'SCHOOL_PORTAL_CMS_SUPABASE_CACHE';
+const THEME_GREEN = { primary: '#16a34a', accent: '#4ade80', dark: '#052e16' };
 const ROLE_PERMISSIONS = {
   'Super Admin': ['*'],
   'Admin Sekolah': ['dashboard','identity','profile','pages','menus','sliders','news','categories','announcements','agendas','teachers','staff','students','classes','achievements','extracurriculars','facilities','galleries','videos','documents','ppdb','users','visitors','seo','backup','logs'],
@@ -318,7 +319,7 @@ function createSeedDB() {
       name: 'SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK', jenjang: 'SMK', npsn: '69888671', akreditasi: 'B (Baik)',
       email: 'info@smkmifdajleper.sch.id', phone: '085290193962',
       address: 'Jalan Raya Mijen-Jleper KM.03 Desa Jleper, Kec. Mijen, Kab. Demak, Jawa Tengah',
-      primaryColor: '#16a34a', accentColor: '#4ade80', darkColor: '#052e16',
+      primaryColor: THEME_GREEN.primary, accentColor: THEME_GREEN.accent, darkColor: THEME_GREEN.dark,
       principalName: 'Abdul Rohman, S.Pd.I.',
       principalGreeting: 'Selamat datang di portal resmi sekolah kami. Kami berkomitmen mencetak lulusan religius, mandiri,kreatif serta berkompeten dan siap bersaing di era digital.',
       seoTitle: 'SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK — Portal Resmi Sekolah',
@@ -433,10 +434,14 @@ function loadDB() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const school = { ...seed.school, ...(parsed.school || {}) };
+      if (!school.primaryColor || school.primaryColor === '#1d4ed8') school.primaryColor = THEME_GREEN.primary;
+      if (!school.accentColor  || school.accentColor  === '#38bdf8') school.accentColor  = THEME_GREEN.accent;
+      if (!school.darkColor    || school.darkColor    === '#0f172a') school.darkColor    = THEME_GREEN.dark;
       return {
         ...seed,
         ...parsed,
-        school: { ...seed.school, ...(parsed.school || {}) },
+        school,
         stats: { ...seed.stats, ...(parsed.stats || {}) }
       };
     }
@@ -463,12 +468,15 @@ function notify(msg) {
 
 function applySchoolTheme() {
   const s = db.school || {};
-  const primary = (s.primaryColor && s.primaryColor !== '#1d4ed8') ? s.primaryColor : '#16a34a';
-  const accent  = (s.accentColor  && s.accentColor  !== '#38bdf8') ? s.accentColor  : '#4ade80';
-  const dark    = (s.darkColor    && s.darkColor    !== '#0f172a') ? s.darkColor    : '#052e16';
-  document.documentElement.style.setProperty('--primary', primary);
-  document.documentElement.style.setProperty('--accent', accent);
-  document.documentElement.style.setProperty('--dark', dark);
+  const primary = (s.primaryColor && s.primaryColor !== '#1d4ed8') ? s.primaryColor : THEME_GREEN.primary;
+  const accent  = (s.accentColor  && s.accentColor  !== '#38bdf8') ? s.accentColor  : THEME_GREEN.accent;
+  const dark    = (s.darkColor    && s.darkColor    !== '#0f172a') ? s.darkColor    : THEME_GREEN.dark;
+  s.primaryColor = primary;
+  s.accentColor  = accent;
+  s.darkColor    = dark;
+  document.documentElement.style.setProperty('--primary', primary, 'important');
+  document.documentElement.style.setProperty('--accent', accent, 'important');
+  document.documentElement.style.setProperty('--dark', dark, 'important');
   document.title = s.seoTitle || s.name;
   document.getElementById('tb-npsn').textContent = s.npsn;
   document.getElementById('tb-akreditasi').textContent = s.akreditasi;
@@ -606,6 +614,26 @@ function renderPublicPage() {
       </section>
     `;
   }
+}
+
+function submitPpdb(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const regNo = `PPDB-2027-${String(db.ppdb.applicants.length + 1).padStart(4, '0')}`;
+  db.ppdb.applicants.push({
+    regNo,
+    pin: String(Math.floor(100000 + Math.random() * 900000)),
+    name: fd.get('name'),
+    track: fd.get('track'),
+    gender: fd.get('gender'),
+    status: 'Menunggu verifikasi',
+    note: 'Berkas diterima',
+    reupload: false
+  });
+  addLog(`Pendaftaran PPDB baru: ${fd.get('name')} (${regNo})`);
+  saveDB();
+  e.target.reset();
+  notify(`Pendaftaran terkirim. No: ${regNo}`);
 }
 
 function openAdminOrLogin() {
