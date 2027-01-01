@@ -78,7 +78,53 @@
       .no-print { display: none !important; }
       body { background: #fff; }
     }
-  </style>
+  </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_CONFIG = {
+    url: 'https://okltkmovaolzntkjdam.supabase.co',
+    anonKey: 'TEMPEL_ANON_KEY_SATU_BARIS_TANPA_ENTER',
+    buckets: { publicMedia: 'public-media', ppdbDocuments: 'ppdb-documents' }
+  };
+
+  const sbClient = window.supabase?.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+
+  async function syncPortalFromSupabase() {
+    if (!sbClient) return;
+    try {
+      const [menusRes, newsRes, annRes, agendaRes] = await Promise.all([
+        sbClient.from('menus').select('*').order('order', { ascending: true }),
+        sbClient.from('news').select('*').order('id', { ascending: false }),
+        sbClient.from('announcements').select('*').order('id', { ascending: false }),
+        sbClient.from('agendas').select('*').order('id', { ascending: true })
+      ]);
+
+      let updated = false;
+      if (!menusRes.error && Array.isArray(menusRes.data) && menusRes.data.length) {
+        db.menus = menusRes.data;
+        updated = true;
+      }
+      if (!newsRes.error && Array.isArray(newsRes.data) && newsRes.data.length) {
+        db.news = newsRes.data;
+        updated = true;
+      }
+      if (!annRes.error && Array.isArray(annRes.data) && annRes.data.length) {
+        db.announcements = annRes.data;
+        updated = true;
+      }
+      if (!agendaRes.error && Array.isArray(agendaRes.data) && agendaRes.data.length) {
+        db.agendas = agendaRes.data;
+        updated = true;
+      }
+
+      if (updated) {
+        saveDB();
+        renderPublicPage();
+      }
+    } catch (err) {
+      console.warn('Sync Supabase dilewati, memakai cache lokal:', err);
+    }
+  }
+</script>
 </head>
 <body>
 <!-- Mode Switcher Bar (Top Utility) -->
@@ -452,7 +498,6 @@ function applySchoolTheme() {
   document.documentElement.style.setProperty('--accent', s.accentColor || '#4ade80');
   document.documentElement.style.setProperty('--dark', s.darkColor || '#052e16');
   document.title = s.seoTitle || s.name;
-  ['tb-npsn','tb-akreditasi','tb-email','tb-phone','brand-name','brand-jenjang','ft-name','ft-alamat','ft-email','ft-phone','ft-copy','drawer-school-name'].forEach(()=>{});
   document.getElementById('tb-npsn').textContent = s.npsn;
   document.getElementById('tb-akreditasi').textContent = s.akreditasi;
   document.getElementById('tb-email').textContent = s.email;
@@ -492,6 +537,11 @@ function closeDrawer() {
   const el = document.getElementById('mobileDrawer');
   const inst = bootstrap.Offcanvas.getInstance(el);
   if (inst) inst.hide();
+}
+  applySchoolTheme();
+renderPublicPage();
+if (typeof syncPortalFromSupabase === 'function') {
+  syncPortalFromSupabase();
 }
 
 function navigatePublic(slug) {
