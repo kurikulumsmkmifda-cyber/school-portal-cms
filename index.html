@@ -516,10 +516,10 @@ function renderPublicPage() {
       </section>
       <section class="container py-5">
         <div class="row g-3 text-center mb-5">
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.students.length * 180}</div><div class="small text-muted">Siswa Aktif</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.teachers.length * 24}</div><div class="small text-muted">Guru & Tendik</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.classes.length * 12}</div><div class="small text-muted">Rombel</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.achievements.length * 19}</div><div class="small text-muted">Prestasi</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.students ?? 250}</div><div class="small text-muted">Siswa Aktif</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.teachers ?? 22}</div><div class="small text-muted">Guru & Tendik</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.classes ?? 12}</div><div class="small text-muted">Rombel</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.achievements ?? '-'}</div><div class="small text-muted">Prestasi</div></div></div>
         </div>
         <div class="row g-4">
           <div class="col-lg-8">
