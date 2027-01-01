@@ -10,7 +10,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root {
+   :root {
       --primary: #16a34a;
       --accent: #4ade80;
       --dark: #052e16;
@@ -33,28 +33,27 @@
     }
     .btn-primary,
     .btn-primary-custom {
-      background-color: var(--primary) !important;
-      border-color: var(--primary) !important;
-      color: #fff !important;
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
     .btn-primary:hover,
     .btn-primary-custom:hover {
-      background-color: #15803d !important;
-      border-color: #15803d !important;
-      color: #fff !important;
+      background-color: #15803d;
+      border-color: #15803d;
+      color: #fff;
     }
     .btn-outline-primary {
-      color: var(--primary) !important;
-      border-color: var(--primary) !important;
+      color: var(--primary);
+      border-color: var(--primary);
     }
     .btn-outline-primary:hover {
-      background-color: var(--primary) !important;
-      border-color: var(--primary) !important;
-      color: #fff !important;
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
     .text-primary { color: var(--primary) !important; }
     .bg-primary { background-color: var(--primary) !important; }
-    .badge-green-soft { background-color: #dcfce7; color: #15803d; }
     .stat-card { border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; padding: 1.25rem; box-shadow: 0 2px 10px rgba(5,46,22,.05); }
     .admin-shell { display: flex; min-height: calc(100vh - 56px); }
     .admin-sidebar {
@@ -85,7 +84,7 @@
 <!-- Mode Switcher Bar (Top Utility) -->
 <div class="bg-warning-subtle border-bottom py-1 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2 no-print" style="font-size:.82rem;">
   <div class="d-flex align-items-center gap-2">
-    <span class="badge bg-primary">CMS v1.0 Fix</span>
+    <span class="badge text-bg-primary">CMS v1.0 Fix</span>
     <strong id="active-mode-label">Mode: Portal Publik</strong>
     <span class="text-muted d-none d-md-inline">| Login Aktif: <span id="active-user-badge">Tamu Publik</span></span>
   </div>
@@ -126,7 +125,7 @@
   <div class="brand-header py-2">
     <div class="container d-flex align-items-center justify-content-between gap-3">
       <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-dark" onclick="navigatePublic('beranda');return false;">
-        <div id="brand-logo-box" class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold bg-primary" style="width:46px;height:46px;font-size:1.25rem;">S</div>
+        <div id="brand-logo-box" class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold" style="width:46px;height:46px;background:var(--primary);font-size:1.25rem;">S</div>
         <div>
           <div class="fw-extrabold fs-6 lh-1" id="brand-name">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</div>
           <small class="text-muted" id="brand-jenjang">SMK • Terakreditasi B</small>
@@ -195,8 +194,8 @@
       <div class="col-md-5">
         <h5 class="text-white fw-bold" id="ft-name">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</h5>
         <p class="small text-secondary" id="ft-alamat">Jalan Raya Mijen-Jleper KM.03 Desa Jleper, Kec. Mijen, Kab. Demak, Jawa Tengah</p>
-        <p class="small mb-1"><i class="bi bi-envelope"></i> <span id="ft-email">info@smkmifdajleper.sch.id</span></p>
-        <p class="small mb-0"><i class="bi bi-telephone"></i> <span id="ft-phone">085290193962</span></p>
+        <p class="small mb-1"><i class="bi bi-envelope"></i> <span id="ft-email">smkmifda_demak@yahoo.com</span></p>
+        <p class="small mb-0"><i class="bi bi-telephone"></i> <span id="ft-phone">085290183962</span></p>
       </div>
       <div class="col-md-4">
         <h6 class="text-white fw-semibold">Tautan Cepat</h6>
@@ -215,7 +214,7 @@
     </div>
     <hr class="border-secondary my-4">
     <div class="d-flex flex-wrap justify-content-between small text-secondary">
-      <span>&copy; <span id="ft-year">2027</span> <span id="ft-copy">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</span>. All rights reserved.</span>
+      <span>&copy; <span id="ft-year">2026</span> <span id="ft-copy">SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK</span>. All rights reserved.</span>
       <span>School Portal CMS v1.0 Fix</span>
     </div>
   </div>
@@ -266,7 +265,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const STORAGE_KEY = 'SCHOOL_PORTAL_CMS_SUPABASE_CACHE';
-const THEME_GREEN = { primary: '#16a34a', accent: '#4ade80', dark: '#052e16' };
 const ROLE_PERMISSIONS = {
   'Super Admin': ['*'],
   'Admin Sekolah': ['dashboard','identity','profile','pages','menus','sliders','news','categories','announcements','agendas','teachers','staff','students','classes','achievements','extracurriculars','facilities','galleries','videos','documents','ppdb','users','visitors','seo','backup','logs'],
@@ -317,20 +315,14 @@ function createSeedDB() {
     meta: { tables_count: 31, version: '1.0-fix' },
     school: {
       name: 'SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK', jenjang: 'SMK', npsn: '69888671', akreditasi: 'B (Baik)',
-      email: 'info@smkmifdajleper.sch.id', phone: '085290193962',
+      email: 'info@smkmifdajleper.sch.id', phone: '085290183962',
       address: 'Jalan Raya Mijen-Jleper KM.03 Desa Jleper, Kec. Mijen, Kab. Demak, Jawa Tengah',
-      primaryColor: THEME_GREEN.primary, accentColor: THEME_GREEN.accent, darkColor: THEME_GREEN.dark,
+      primaryColor: '#1d4ed8', accentColor: '#38bdf8', darkColor: '#0f172a',
       principalName: 'Abdul Rohman, S.Pd.I.',
       principalGreeting: 'Selamat datang di portal resmi sekolah kami. Kami berkomitmen mencetak lulusan religius, mandiri,kreatif serta berkompeten dan siap bersaing di era digital.',
       seoTitle: 'SMK MIFTAHUL HUDA JLEPER MIJEN DEMAK — Portal Resmi Sekolah',
       seoDesc: 'Website resmi informasi akademik, berita, prestasi, dan PPDB Online.',
       mapEmbed: 'https://maps.google.com/maps?q=Demak,Indonesia&t=&z=13&ie=UTF8&iwloc=&output=embed'
-    },
-    stats: {
-      students: 250,
-      teachers: 22,
-      classes: 12,
-      achievements: '-'
     },
     profiles: {
       history: 'Didirikan pada tahun 2014 sebagai wujud komitmen pengembangan pendidikan vokasi berkualitas.',
@@ -429,23 +421,11 @@ let currentUser = null;
 let sidebarCollapsed = false;
 
 function loadDB() {
-  const seed = createSeedDB();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const school = { ...seed.school, ...(parsed.school || {}) };
-      if (!school.primaryColor || school.primaryColor === '#1d4ed8') school.primaryColor = THEME_GREEN.primary;
-      if (!school.accentColor  || school.accentColor  === '#38bdf8') school.accentColor  = THEME_GREEN.accent;
-      if (!school.darkColor    || school.darkColor    === '#0f172a') school.darkColor    = THEME_GREEN.dark;
-      return {
-        ...seed,
-        ...parsed,
-        school,
-        stats: { ...seed.stats, ...(parsed.stats || {}) }
-      };
-    }
+    if (raw) return JSON.parse(raw);
   } catch (e) {}
+  const seed = createSeedDB();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
   return seed;
 }
@@ -467,17 +447,12 @@ function notify(msg) {
 }
 
 function applySchoolTheme() {
-  const s = db.school || {};
-  const primary = (s.primaryColor && s.primaryColor !== '#1d4ed8') ? s.primaryColor : THEME_GREEN.primary;
-  const accent  = (s.accentColor  && s.accentColor  !== '#38bdf8') ? s.accentColor  : THEME_GREEN.accent;
-  const dark    = (s.darkColor    && s.darkColor    !== '#0f172a') ? s.darkColor    : THEME_GREEN.dark;
-  s.primaryColor = primary;
-  s.accentColor  = accent;
-  s.darkColor    = dark;
-  document.documentElement.style.setProperty('--primary', primary, 'important');
-  document.documentElement.style.setProperty('--accent', accent, 'important');
-  document.documentElement.style.setProperty('--dark', dark, 'important');
+  const s = db.school;
+  document.documentElement.style.setProperty('--primary', s.primaryColor || '#1d4ed8');
+  document.documentElement.style.setProperty('--accent', s.accentColor || '#38bdf8');
+  document.documentElement.style.setProperty('--dark', s.darkColor || '#0f172a');
   document.title = s.seoTitle || s.name;
+  ['tb-npsn','tb-akreditasi','tb-email','tb-phone','brand-name','brand-jenjang','ft-name','ft-alamat','ft-email','ft-phone','ft-copy','drawer-school-name'].forEach(()=>{});
   document.getElementById('tb-npsn').textContent = s.npsn;
   document.getElementById('tb-akreditasi').textContent = s.akreditasi;
   document.getElementById('tb-email').textContent = s.email;
@@ -562,15 +537,15 @@ function renderPublicPage() {
       <section class="container py-5">
         <div class="row g-3 text-center mb-5">
           <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.students ?? 250}</div><div class="small text-muted">Siswa Aktif</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.teachers ?? 22}</div><div class="small text-muted">Guru & Tendik</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.classes ?? 12}</div><div class="small text-muted">Rombel</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.achievements ?? '-'}</div><div class="small text-muted">Prestasi</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.teachers ?? 22}</div><div class="small text-muted">Guru & Tendik</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.classes ?? 12}</div><div class="small text-muted">Rombel</div></div></div>
+<div class="col-6 col-md-3"><div class="stat-card"><div class="fs-2 fw-extrabold text-primary">${db.stats?.achievements ?? '-'}</div><div class="small text-muted">Prestasi</div></div></div>
         </div>
         <div class="row g-4">
           <div class="col-lg-8">
             <h4 class="fw-bold mb-3">Berita Terbaru</h4>
             <div class="row g-3">
-              ${db.news.map(n => `<div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><span class="badge badge-green-soft mb-2">${n.category}</span><h6 class="fw-bold">${n.title}</h6><p class="small text-muted">${n.body}</p><small class="text-secondary">${n.date}</small></div></div></div>`).join('')}
+              ${db.news.map(n => `<div class="col-md-6"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><span class="badge bg-primary-subtle text-primary mb-2">${n.category}</span><h6 class="fw-bold">${n.title}</h6><p class="small text-muted">${n.body}</p><small class="text-secondary">${n.date}</small></div></div></div>`).join('')}
             </div>
           </div>
           <div class="col-lg-4">
@@ -604,36 +579,137 @@ function renderPublicPage() {
                   <div class="col-md-6"><label class="form-label">Nama Lengkap</label><input class="form-control" name="name" required></div>
                   <div class="col-md-6"><label class="form-label">Jalur Pendaftaran</label><select class="form-select" name="track"><option>Zonasi</option><option>Prestasi</option><option>Afirmasi</option></select></div>
                   <div class="col-md-6"><label class="form-label">Jenis Kelamin</label><select class="form-select" name="gender"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
-                  <div class="col-md-6"><label class="form-label">Upload Berkas (PDF/JPG)</label><input type="file" class="form-control" name="file"></div>
-                  <div class="col-12"><button class="btn btn-primary" type="submit">Kirim Pendaftaran</button></div>
+                  <div class="col-md-6"><label class="form-label">Upload Berkas (PDF/JPG)</label><input type="file" class="form-control" name="doc" required></div>
                 </div>
+                <button class="btn btn-primary mt-3" ${!p.open?'disabled':''}><i class="bi bi-send"></i> Kirim Pendaftaran</button>
               </form>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4 mb-4">
+              <h5 class="fw-bold">Cek Status & Cetak Bukti PDF</h5>
+              <form onsubmit="checkPpdbStatus(event)" class="row g-2">
+                <div class="col-12"><input class="form-control" id="cek-reg" placeholder="No. Pendaftaran (cth: PPDB-2027-0001)" required></div>
+                <div class="col-12"><input class="form-control" id="cek-pin" placeholder="PIN 6-Digit" required></div>
+                <div class="col-12"><button class="btn btn-outline-primary w-100">Cek Status</button></div>
+              </form>
+              <div id="ppdb-status-result" class="mt-3"></div>
             </div>
           </div>
         </div>
       </section>
     `;
+    return;
   }
+
+  if (currentPublicPage === 'statistik') {
+    app.innerHTML = `<section class="container py-5"><h3 class="fw-bold mb-4">Statistik Siswa & Pengunjung</h3><div class="card p-4 border-0 shadow-sm"><canvas id="pubStatChart" height="100"></canvas></div></section>`;
+    new Chart(document.getElementById('pubStatChart'), {
+      type: 'bar',
+      data: { labels: db.visitors.map(v=>v.month), datasets: [{ label: 'Kunjungan Portal', data: db.visitors.map(v=>v.count), backgroundColor: s.primaryColor }] }
+    });
+    return;
+  }
+
+  if (currentPublicPage === 'guru') {
+    app.innerHTML = `<section class="container py-5"><h3 class="fw-bold mb-4">Guru & Tenaga Kependidikan</h3><div class="table-responsive"><table class="table table-bordered bg-white"><thead><tr><th>NIP</th><th>Nama</th><th>Mapel/Jabatan</th><th>Status</th></tr></thead><tbody>${db.teachers.map(t=>`<tr><td>${t.nip}</td><td>${t.name}</td><td>${t.subject}</td><td>${t.status}</td></tr>`).join('')}</tbody></table></div></section>`;
+    return;
+  }
+
+  if (currentPublicPage === 'dokumen') {
+    app.innerHTML = `<section class="container py-5"><h3 class="fw-bold mb-4">Dokumen Download</h3><div class="list-group">${db.documents.map(d=>`<div class="list-group-item d-flex justify-content-between align-items-center"><div><strong>${d.title}</strong><div class="small text-muted">${d.category}</div></div><button class="btn btn-sm btn-primary" onclick="downloadDoc(${d.id})"><i class="bi bi-download"></i> Unduh (${d.downloads})</button></div>`).join('')}</div></section>`;
+    return;
+  }
+
+  if (currentPublicPage === 'kontak') {
+    app.innerHTML = `<section class="container py-5"><h3 class="fw-bold mb-3">Kontak & Lokasi Sekolah</h3><p>${s.address} • ${s.email} • ${s.phone}</p><div class="ratio ratio-21x9"><iframe src="${s.mapEmbed}" loading="lazy"></iframe></div></section>`;
+    return;
+  }
+
+  // Generic dynamic page fallback
+  const pageTitle = (PUBLIC_PAGES.find(p => p[0] === currentPublicPage) || ['halaman','Halaman'])[1];
+  app.innerHTML = `
+    <section class="container py-5">
+      <div class="card border-0 shadow-sm p-4">
+        <h2 class="fw-bold mb-3">${pageTitle} — ${s.name}</h2>
+        <p>${db.profiles.vision}</p>
+        <p style="white-space:pre-line;">${db.profiles.mission}</p>
+        <hr>
+        <p class="small text-muted mb-0">Sejarah: ${db.profiles.history}</p>
+      </div>
+    </section>
+  `;
 }
 
 function submitPpdb(e) {
   e.preventDefault();
   const fd = new FormData(e.target);
-  const regNo = `PPDB-2027-${String(db.ppdb.applicants.length + 1).padStart(4, '0')}`;
-  db.ppdb.applicants.push({
-    regNo,
-    pin: String(Math.floor(100000 + Math.random() * 900000)),
-    name: fd.get('name'),
-    track: fd.get('track'),
-    gender: fd.get('gender'),
-    status: 'Menunggu verifikasi',
-    note: 'Berkas diterima',
-    reupload: false
-  });
-  addLog(`Pendaftaran PPDB baru: ${fd.get('name')} (${regNo})`);
+  const regNo = `PPDB-2027-${String(db.ppdb.applicants.length + 1).padStart(4,'0')}`;
+  const pin = String(Math.floor(100000 + Math.random()*900000));
+  const applicant = {
+    regNo, pin, name: fd.get('name'), track: fd.get('track'),
+    gender: fd.get('gender'), status: 'Menunggu verifikasi', note: 'Menunggu pemeriksaan panitia', reupload: false
+  };
+  db.ppdb.applicants.push(applicant);
+  addLog(`Pendaftaran PPDB baru: ${regNo} (${applicant.name})`);
   saveDB();
   e.target.reset();
-  notify(`Pendaftaran terkirim. No: ${regNo}`);
+  renderPpdbCard(applicant, document.getElementById('ppdb-status-result'));
+  notify(`Pendaftaran berhasil! No: ${regNo}, PIN: ${pin}`);
+}
+
+function checkPpdbStatus(e) {
+  e.preventDefault();
+  const reg = document.getElementById('cek-reg').value.trim();
+  const pin = document.getElementById('cek-pin').value.trim();
+  const found = db.ppdb.applicants.find(a => a.regNo === reg && a.pin === pin);
+  const box = document.getElementById('ppdb-status-result');
+  if (!found) {
+    box.innerHTML = `<div class="alert alert-danger small">Data pendaftaran tidak ditemukan atau PIN salah.</div>`;
+    return;
+  }
+  renderPpdbCard(found, box);
+}
+
+function renderPpdbCard(a, box) {
+  box.innerHTML = `
+    <div class="border rounded-3 p-3 bg-light">
+      <div class="d-flex justify-content-between"><strong>${a.regNo}</strong><span class="badge bg-primary">${a.status}</span></div>
+      <div class="small mt-1">Nama: <strong>${a.name}</strong> | PIN: <code>${a.pin}</code></div>
+      <div class="small text-muted">Catatan: ${a.note}</div>
+      <div class="d-flex gap-2 mt-2 no-print">
+        <button class="btn btn-sm btn-dark" onclick="window.print()"><i class="bi bi-printer"></i> Cetak Bukti PDF</button>
+        ${a.status === 'Lulus seleksi' ? `<button class="btn btn-sm btn-success" onclick="confirmDaftarUlang('${a.regNo}')">Konfirmasi Daftar Ulang</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function confirmDaftarUlang(regNo) {
+  const a = db.ppdb.applicants.find(x => x.regNo === regNo);
+  if (a) { a.status = 'Daftar ulang'; addLog(`Konfirmasi daftar ulang: ${regNo}`); saveDB(); notify('Daftar ulang dikonfirmasi.'); renderPublicPage(); }
+}
+
+function downloadDoc(id) {
+  const d = db.documents.find(x => x.id === id);
+  if (d) { d.downloads++; saveDB(); notify(`Mengunduh ${d.title}...`); renderPublicPage(); }
+}
+
+function runGlobalSearch(fromDrawer=false) {
+  const q = (document.getElementById(fromDrawer?'mobile-search-input':'public-search-input').value || '').toLowerCase();
+  if (fromDrawer) closeDrawer();
+  const hits = [
+    ...db.news.filter(n => n.title.toLowerCase().includes(q)).map(n => `Berita: ${n.title}`),
+    ...db.teachers.filter(t => t.name.toLowerCase().includes(q)).map(t => `Guru: ${t.name}`),
+    ...db.documents.filter(d => d.title.toLowerCase().includes(q)).map(d => `Dokumen: ${d.title}`)
+  ];
+  currentPublicPage = 'beranda';
+  currentViewMode = 'public';
+  document.getElementById('admin-app').classList.add('d-none');
+  document.getElementById('public-app').classList.remove('d-none');
+  document.getElementById('public-header').classList.remove('d-none');
+  document.getElementById('public-footer').classList.remove('d-none');
+  document.getElementById('public-app').innerHTML = `<section class="container py-5"><h3 class="fw-bold mb-3">Hasil Pencarian: "${q}"</h3><div class="list-group">${hits.length?hits.map(h=>`<div class="list-group-item">${h}</div>`).join(''):'<div class="list-group-item text-muted">Tidak ada hasil.</div>'}</div></section>`;
 }
 
 function openAdminOrLogin() {
@@ -641,17 +717,45 @@ function openAdminOrLogin() {
     new bootstrap.Modal(document.getElementById('loginModal')).show();
     return;
   }
-  currentViewMode = 'admin';
-  document.getElementById('active-mode-label').textContent = 'Mode: Dashboard Admin';
-  document.getElementById('public-app').classList.add('d-none');
-  document.getElementById('public-header').classList.add('d-none');
-  document.getElementById('public-footer').classList.add('d-none');
-  document.getElementById('admin-app').classList.remove('d-none');
+  switchViewMode('admin');
+}
+
+function submitLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim();
+  const u = db.users.find(x => x.email === email) || db.users[0];
+  currentUser = u;
+  document.getElementById('active-user-badge').textContent = `${u.name} (${u.role})`;
+  bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  addLog(`Login berhasil sebagai ${u.role}`);
+  saveDB();
+  switchViewMode('admin');
+}
+
+function switchRoleDemo(role) {
+  if (!role) return;
+  const u = db.users.find(x => x.role === role) || { name: role, role };
+  currentUser = u;
+  document.getElementById('active-user-badge').textContent = `${u.name} (${u.role})`;
+  addLog(`Role switcher diubah ke ${role}`);
+  saveDB();
+  switchViewMode('admin');
 }
 
 function switchViewMode(mode) {
-  if (mode === 'public') navigatePublic(currentPublicPage);
-  else openAdminOrLogin();
+  currentViewMode = mode;
+  if (mode === 'admin') {
+    if (!currentUser) { currentUser = db.users[0]; document.getElementById('active-user-badge').textContent = `${currentUser.name} (${currentUser.role})`; }
+    document.getElementById('active-mode-label').textContent = 'Mode: Dashboard Admin';
+    document.getElementById('public-header').classList.add('d-none');
+    document.getElementById('public-footer').classList.add('d-none');
+    document.getElementById('public-app').classList.add('d-none');
+    document.getElementById('admin-app').classList.remove('d-none');
+    renderAdminSidebar();
+    renderAdminMenu();
+  } else {
+    navigatePublic(currentPublicPage);
+  }
 }
 
 function toggleSidebar() {
@@ -659,12 +763,251 @@ function toggleSidebar() {
   document.getElementById('admin-sidebar').classList.toggle('collapsed', sidebarCollapsed);
 }
 
+function hasPerm(key) {
+  const perms = ROLE_PERMISSIONS[currentUser?.role || 'Super Admin'] || [];
+  return perms.includes('*') || perms.includes(key);
+}
+
+function renderAdminSidebar() {
+  const box = document.getElementById('admin-menu-list');
+  box.innerHTML = ADMIN_MENUS.map(([key, label, icon], idx) => {
+    const allowed = hasPerm(key);
+    return `<a href="#" class="menu-item ${currentAdminMenu===key?'active':''} ${!allowed?'opacity-50':''}" onclick="selectAdminMenu('${key}',${allowed});return false;">
+      <i class="bi ${icon}"></i><span class="menu-label">${idx+1}. ${label}</span>
+    </a>`;
+  }).join('');
+}
+
+function selectAdminMenu(key, allowed) {
+  if (!allowed) { notify(`Akses ditolak untuk role ${currentUser.role}.`); return; }
+  currentAdminMenu = key;
+  renderAdminSidebar();
+  renderAdminMenu();
+}
+
+function renderAdminMenu() {
+  const main = document.getElementById('admin-main-content');
+  const s = db.school;
+  if (currentAdminMenu === 'dashboard') {
+    main.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div><h3 class="fw-bold mb-0">Dashboard Admin</h3><small class="text-muted">Role aktif: <strong>${currentUser.role}</strong> • Skema: 31 Tabel</small></div>
+        <button class="btn btn-outline-primary btn-sm" onclick="switchViewMode('public')"><i class="bi bi-globe"></i> Lihat Website Publik</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="stat-card"><small class="text-muted">Berita</small><div class="fs-3 fw-bold">${db.news.length}</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><small class="text-muted">Guru</small><div class="fs-3 fw-bold">${db.teachers.length}</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><small class="text-muted">Pendaftar PPDB</small><div class="fs-3 fw-bold">${db.ppdb.applicants.length}</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><small class="text-muted">Dokumen</small><div class="fs-3 fw-bold">${db.documents.length}</div></div></div>
+      </div>
+      <div class="card border-0 shadow-sm p-4"><h6 class="fw-bold">Grafik Kunjungan Bulanan</h6><canvas id="adminChart" height="80"></canvas></div>
+    `;
+    new Chart(document.getElementById('adminChart'), {
+      type: 'line',
+      data: { labels: db.visitors.map(v=>v.month), datasets: [{ label: 'Pengunjung', data: db.visitors.map(v=>v.count), borderColor: s.primaryColor, tension: .35 }] }
+    });
+    return;
+  }
+
+  if (currentAdminMenu === 'identity') {
+    main.innerHTML = `
+      <h3 class="fw-bold mb-3">Identitas Sekolah</h3>
+      <form class="card border-0 shadow-sm p-4" onsubmit="saveIdentity(event)">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nama Sekolah</label><input class="form-control" name="name" value="${s.name}"></div>
+          <div class="col-md-3"><label class="form-label">Jenjang</label><select class="form-select" name="jenjang">${['SD','SMP','SMA','SMK','MTs','MA'].map(j=>`<option ${s.jenjang===j?'selected':''}>${j}</option>`).join('')}</select></div>
+          <div class="col-md-3"><label class="form-label">NPSN</label><input class="form-control" name="npsn" value="${s.npsn}"></div>
+          <div class="col-md-4"><label class="form-label">Akreditasi</label><input class="form-control" name="akreditasi" value="${s.akreditasi}"></div>
+          <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" name="email" value="${s.email}"></div>
+          <div class="col-md-4"><label class="form-label">Telepon</label><input class="form-control" name="phone" value="${s.phone}"></div>
+          <div class="col-md-4"><label class="form-label">Primary Color</label><input type="color" class="form-control form-control-color w-100" name="primaryColor" value="${s.primaryColor}"></div>
+          <div class="col-md-4"><label class="form-label">Accent Color</label><input type="color" class="form-control form-control-color w-100" name="accentColor" value="${s.accentColor}"></div>
+          <div class="col-md-4"><label class="form-label">Dark Color</label><input type="color" class="form-control form-control-color w-100" name="darkColor" value="${s.darkColor}"></div>
+          <div class="col-12"><label class="form-label">Alamat</label><input class="form-control" name="address" value="${s.address}"></div>
+          <div class="col-12"><label class="form-label">Sambutan Kepala Sekolah</label><textarea class="form-control" rows="2" name="principalGreeting">${s.principalGreeting}</textarea></div>
+        </div>
+        <button class="btn btn-primary mt-3">Simpan & Terapkan ke Publik</button>
+      </form>
+    `;
+    return;
+  }
+
+  if (currentAdminMenu === 'news') {
+    main.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="fw-bold mb-0">Manajemen Berita</h3><button class="btn btn-sm btn-success" onclick="exportCsv('news')"><i class="bi bi-file-earmark-spreadsheet"></i> Export CSV</button></div>
+      <form class="card border-0 shadow-sm p-3 mb-4" onsubmit="addNews(event)">
+        <div class="row g-2">
+          <div class="col-md-5"><input class="form-control" name="title" placeholder="Judul berita" required></div>
+          <div class="col-md-3"><select class="form-select" name="category">${db.categories.map(c=>`<option>${c.name}</option>`).join('')}</select></div>
+          <div class="col-md-2"><select class="form-select" name="status"><option>Published</option><option>Draft</option></select></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100">Tambah</button></div>
+          <div class="col-12"><textarea class="form-control" name="body" placeholder="Isi berita..." required></textarea></div>
+        </div>
+      </form>
+      <div class="table-responsive"><table class="table bg-white table-bordered"><thead><tr><th>Judul</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+        ${db.news.map(n=>`<tr><td>${n.title}</td><td>${n.category}</td><td>${n.status}</td><td><button class="btn btn-sm btn-danger" onclick="deleteItem('news',${n.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}
+      </tbody></table></div>
+    `;
+    return;
+  }
+
+  if (currentAdminMenu === 'ppdb') {
+    const statuses = ['Menunggu verifikasi','Perlu perbaikan dokumen','Terverifikasi','Lulus seleksi','Tidak lulus','Daftar ulang'];
+    main.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">PPDB Online (${db.ppdb.period})</h3>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-success" onclick="exportPpdbCsv()">Export CSV</button>
+          <button class="btn btn-sm btn-dark" onclick="window.print()">Laporan PDF</button>
+        </div>
+      </div>
+      <div class="table-responsive"><table class="table bg-white table-bordered align-middle">
+        <thead><tr><th>No. Daftar</th><th>PIN</th><th>Nama</th><th>Jalur</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+          ${db.ppdb.applicants.map((a,i)=>`<tr>
+            <td>${a.regNo}</td><td><code>${a.pin}</code></td><td>${a.name}</td><td>${a.track}</td>
+            <td>
+              <select class="form-select form-select-sm" onchange="updatePpdbStatus(${i},this.value)">
+                ${statuses.map(st=>`<option ${a.status===st?'selected':''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td><button class="btn btn-sm btn-outline-primary" onclick='renderPpdbCard(${JSON.stringify(a)}, document.getElementById("admin-ppdb-preview"))'>Bukti</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>
+      <div id="admin-ppdb-preview" class="mt-3"></div>
+    `;
+    return;
+  }
+
+  if (currentAdminMenu === 'backup') {
+    main.innerHTML = `
+      <h3 class="fw-bold mb-3">Backup & Restore Database</h3>
+      <div class="card border-0 shadow-sm p-4">
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary" onclick="exportBackupJson()"><i class="bi bi-download"></i> Export Backup JSON</button>
+          <label class="btn btn-outline-primary mb-0"><i class="bi bi-upload"></i> Import JSON <input type="file" accept=".json" hidden onchange="importBackupJson(event)"></label>
+          <button class="btn btn-danger" onclick="resetDemoData()"><i class="bi bi-arrow-counterclockwise"></i> Reset Data Demo</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentAdminMenu === 'logs') {
+    main.innerHTML = `<h3 class="fw-bold mb-3">Log Aktivitas (Audit Log)</h3><div class="table-responsive"><table class="table bg-white table-bordered"><thead><tr><th>Waktu</th><th>Aktor</th><th>Aktivitas</th></tr></thead><tbody>${db.logs.map(l=>`<tr><td>${l.time}</td><td>${l.actor}</td><td>${l.action}</td></tr>`).join('')}</tbody></table></div>`;
+    return;
+  }
+
+  // Generic CRUD table for remaining menus (teachers, staff, students, classes, achievements, extracurriculars, facilities, documents, etc.)
+  const mapKey = ['teachers','staff','students','classes','achievements','extracurriculars','facilities','documents'].includes(currentAdminMenu) ? currentAdminMenu : null;
+  if (mapKey) {
+    const rows = db[mapKey];
+    main.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0 text-capitalize">${mapKey}</h3>
+        <button class="btn btn-sm btn-success" onclick="exportCsv('${mapKey}')">Export CSV</button>
+      </div>
+      <form class="card border-0 shadow-sm p-3 mb-3 row g-2" onsubmit="addGenericRow(event,'${mapKey}')">
+        <div class="col-md-4"><input class="form-control" name="col1" placeholder="Kode / NIP / NISN" required></div>
+        <div class="col-md-5"><input class="form-control" name="col2" placeholder="Nama / Judul" required></div>
+        <div class="col-md-3"><button class="btn btn-primary w-100">Tambah Data</button></div>
+      </form>
+      <div class="table-responsive"><table class="table bg-white table-bordered"><thead><tr><th>ID</th><th>Kode</th><th>Nama</th><th>Aksi</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td>${r.id}</td><td>${r.nip||r.nisn||r.code||r.category||'-'}</td><td>${r.name||r.title||'-'}</td><td><button class="btn btn-sm btn-danger" onclick="deleteItem('${mapKey}',${r.id})"><i class="bi bi-trash"></i></button></td></tr>`).join('')}
+      </tbody></table></div>
+    `;
+    return;
+  }
+
+  main.innerHTML = `<div class="card border-0 shadow-sm p-4"><h4 class="fw-bold text-capitalize">${currentAdminMenu}</h4><p class="text-muted mb-0">Modul siap digunakan dengan RBAC <code>${currentUser.role}</code> dan penyimpanan persisten <code>localStorage</code>.</p></div>`;
+}
+
+function saveIdentity(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  Object.assign(db.school, Object.fromEntries(fd.entries()));
+  addLog('Memperbarui Identitas Sekolah');
+  saveDB();
+  notify('Identitas sekolah disimpan & diterapkan.');
+}
+
+function addNews(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  db.news.unshift({ id: Date.now(), title: fd.get('title'), category: fd.get('category'), status: fd.get('status'), date: new Date().toISOString().slice(0,10), body: fd.get('body') });
+  addLog(`Menambah berita: ${fd.get('title')}`);
+  saveDB();
+  notify('Berita ditambahkan.');
+  renderAdminMenu();
+}
+
+function addGenericRow(e, key) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  db[key].unshift({ id: Date.now(), nip: fd.get('col1'), nisn: fd.get('col1'), name: fd.get('col2'), title: fd.get('col2'), status: 'Aktif' });
+  addLog(`Menambah data pada ${key}`);
+  saveDB();
+  notify('Data ditambahkan.');
+  renderAdminMenu();
+}
+
+function deleteItem(key, id) {
+  db[key] = db[key].filter(x => x.id !== id);
+  addLog(`Menghapus data #${id} pada ${key}`);
+  saveDB();
+  notify('Data dihapus.');
+  renderAdminMenu();
+}
+
+function updatePpdbStatus(idx, status) {
+  db.ppdb.applicants[idx].status = status;
+  addLog(`Status PPDB ${db.ppdb.applicants[idx].regNo} -> ${status}`);
+  saveDB();
+  notify('Status PPDB diperbarui.');
+}
+
+function exportCsv(key) {
+  const rows = db[key] || [];
+  if (!rows.length) return;
+  const headers = Object.keys(rows[0]);
+  const csv = [headers.join(','), ...rows.map(r => headers.map(h => `"${String(r[h]??'').replace(/"/g,'""')}"`).join(','))].join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${key}.csv`; a.click();
+}
+
+function exportPpdbCsv() {
+  const rows = db.ppdb.applicants;
+  const csv = ['regNo,pin,name,track,gender,status', ...rows.map(r => `${r.regNo},${r.pin},"${r.name}",${r.track},${r.gender},"${r.status}"`)].join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ppdb_laporan.csv'; a.click();
+}
+
+function exportBackupJson() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'school-portal-cms-backup.json'; a.click();
+}
+
+function importBackupJson(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      db = JSON.parse(reader.result);
+      saveDB();
+      notify('Backup JSON berhasil diimpor.');
+      renderAdminMenu();
+    } catch { notify('File JSON tidak valid.'); }
+  };
+  reader.readAsText(file);
+}
+
 function resetDemoData() {
-  localStorage.removeItem(STORAGE_KEY);
   db = createSeedDB();
   saveDB();
-  renderPublicPage();
-  notify('Data demo direset ke hijau.');
+  notify('Data demo berhasil direset.');
+  if (currentViewMode === 'admin') renderAdminMenu(); else renderPublicPage();
 }
 
 applySchoolTheme();
